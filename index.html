@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker — Modern</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar card">
+      <div class="brand">
+        <div class="logo">💸</div>
+        <div>
+          <h1>Expense Tracker</h1>
+          <p class="muted">Modern • Responsive • Animated</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="importBtn" class="btn ghost">Import CSV</button>
+        <button id="exportBtn" class="btn ghost">Export CSV</button>
+        <button id="themeToggle" class="btn icon" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: Controls + List -->
+      <section class="left-col">
+        <div class="card form-card" id="addCard">
+          <form id="txForm" class="tx-form" autocomplete="off">
+            <div class="row">
+              <div class="field">
+                <label>Description</label>
+                <input id="desc" type="text" placeholder="e.g., Salary or Grocery" required>
+              </div>
+              <div class="field">
+                <label>Category</label>
+                <select id="category">
+                  <option>Food</option>
+                  <option>Salary</option>
+                  <option>Transport</option>
+                  <option>Entertainment</option>
+                  <option>Utilities</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Amount</label>
+                <input id="amount" type="number" step="0.01" placeholder="e.g., -25.50 (expense) or 1200 (income)" required>
+              </div>
+              <div class="field">
+                <label>Date</label>
+                <input id="date" type="date" required>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn primary" id="saveBtn">Save</button>
+              <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card filters-card">
+          <div class="filters-row">
+            <input id="searchInput" placeholder="Search description or category" />
+            <select id="viewSelect">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="filterCategory">
+              <option value="all">All categories</option>
+              <option>Food</option>
+              <option>Salary</option>
+              <option>Transport</option>
+              <option>Entertainment</option>
+              <option>Utilities</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="filters-row">
+            <input id="startDate" type="date" />
+            <input id="endDate" type="date" />
+            <button id="applyFilter" class="btn ghost">Apply</button>
+            <button id="clearFilter" class="btn ghost">Clear</button>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <div class="list-header">
+            <h3>Transactions</h3>
+            <div class="muted small">Click item to edit • Right column has charts</div>
+          </div>
+
+          <ul id="transList" class="trans-list" aria-live="polite"></ul>
+
+          <div class="list-footer">
+            <button id="clearAllBtn" class="btn ghost">Clear All</button>
+            <div class="muted small">Saved locally • <span id="lastSaved">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Summary + Charts -->
+      <aside class="right-col">
+        <div class="card summary-card">
+          <div>
+            <div class="small muted">Balance</div>
+            <div id="balance" class="big">0</div>
+            <div class="muted small">Net this month</div>
+          </div>
+          <div class="tile-row">
+            <div class="tile">
+              <div class="small muted">Income</div>
+              <div id="totalIncome" class="tile-value">0</div>
+            </div>
+            <div class="tile">
+              <div class="small muted">Expenses</div>
+              <div id="totalExpense" class="tile-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h4>Spending by Category</h4>
+          <canvas id="pieChart" height="220"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <h4>Monthly Net (last 6 months)</h4>
+          <canvas id="barChart" height="180"></canvas>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input id="csvFile" type="file" accept=".csv" style="display:none" />
+
+  <script src="script.js"></script>
+</body>
+</html>

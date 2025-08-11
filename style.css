@@ -1,0 +1,145 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1724;
+  --muted:#97a4ae;
+  --accent:#4fbeff;
+  --accent-2:#8ef6c0;
+  --danger:#ff6b6b;
+  --glass: rgba(255,255,255,0.04);
+  --radius:14px;
+  --pad:16px;
+  color-scheme: dark;
+  --text:#e6eef6;
+  --glass-2: rgba(255,255,255,0.02);
+}
+
+:root.light{
+  --bg:#f3f7fb;
+  --card:#ffffff;
+  --muted:#5b6b76;
+  --accent:#0366d6;
+  --accent-2:#06b6d4;
+  --danger:#dc2626;
+  --glass: rgba(16,24,40,0.03);
+  --text:#061226;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+/* Smooth theme transition */
+/* Smooth theme transition */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2); /* Light mode cyan gradient */
+    color: #222;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Dark mode - full elements */
+body.dark-mode {
+    background: #000; /* Pure black background */
+    color: #f1f1f1;
+}
+
+/* Apply dark mode to cards, buttons, inputs, headers */
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode .header,
+body.dark-mode .expense-form,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode button {
+    background-color: #111; /* Dark gray for contrast */
+    color: #fff;
+    border-color: #444;
+}
+
+/* Dark mode for charts area */
+body.dark-mode canvas {
+    background-color: #111 !important;
+}
+
+/* Button hover in dark mode */
+body.dark-mode button:hover {
+    background-color: #333;
+}
+
+
+.app{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.01));border:1px solid var(--glass);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#04232b}
+.top-actions{display:flex;gap:8px;align-items:center}
+
+/* Layout */
+.layout{display:grid;grid-template-columns: 1fr 420px;gap:20px}
+.left-col{display:flex;flex-direction:column;gap:14px}
+.right-col{display:flex;flex-direction:column;gap:14px}
+
+/* Cards */
+.card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid var(--glass);box-shadow:0 8px 22px rgba(2,6,23,0.5);backdrop-filter: blur(6px);transition:transform .18s ease}
+.card:hover{transform:translateY(-4px)}
+
+/* Typography */
+h1{font-size:18px;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.big{font-size:28px;font-weight:800}
+.tile-row{display:flex;gap:8px;margin-top:12px}
+.tile{background:rgba(255,255,255,0.02);padding:8px;border-radius:10px;min-width:120px;text-align:center}
+
+/* Form */
+.tx-form{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px}
+.field{flex:1;display:flex;flex-direction:column;gap:6px}
+label{font-size:13px;color:var(--muted)}
+input[type=text], input[type=number], input[type=date], select {padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;outline:none;transition:box-shadow .12s ease}
+input:focus, select:focus{box-shadow:0 8px 18px rgba(79,190,255,0.06);border-color:rgba(79,190,255,0.12)}
+.actions{display:flex;gap:8px;justify-content:flex-end}
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04232b}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);box-shadow:none}
+.btn.primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#04232b}
+.btn.icon{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:10px}
+
+/* Filters */
+.filters-card .filters-row{display:flex;gap:10px;flex-wrap:wrap}
+.filters-card input, .filters-card select{flex:1;min-width:120px}
+
+/* List */
+.list-card .list-header{display:flex;justify-content:space-between;align-items:center}
+.trans-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;max-height:420px;overflow:auto;padding-right:6px}
+.trans-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);transition:transform .12s ease, box-shadow .12s ease;cursor:pointer}
+.trans-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+.trans-left{display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700}
+.cat-Food{background:linear-gradient(180deg,#ffb86b,#ff7a59);color:#2b0d00}
+.cat-Entertainment{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff}
+.cat-Salary{background:linear-gradient(180deg,#9be7d5,#2dd4bf);color:#02302a}
+.cat-Transport{background:linear-gradient(180deg,#ffd6a5,#ffb4a2);color:#3a1700}
+.cat-Utilities{background:linear-gradient(180deg,#ffd6e0,#ff7ab6);color:#3a0b1a}
+.cat-Other{background:linear-gradient(180deg,#d1d4ff,#9aa7ff);color:#00134a}
+.trans-meta .title{font-weight:700}
+.trans-meta .sub{font-size:13px;color:var(--muted)}
+.trans-amt{font-weight:800}
+
+/* Charts */
+.chart-card canvas{width:100% !important;max-width:100%}
+
+/* Footer */
+.list-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+/* Animations */
+@keyframes fadeInUp {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeInUp .45s ease both}
+
+/* Responsive */
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr; }
+  .right-col{order:-1}
+  .brand h1{font-size:16px}
+}
